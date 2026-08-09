@@ -1,0 +1,205 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.reviewclaims-page {
+  min-height: 100vh;
+  background: #0f1724;
+  color: #fff;
+  padding: 40px;
+}
+
+.reviewclaims-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.reviewclaims-header h1 {
+  font-size: 42px;
+  color: #45c4ff;
+  margin-bottom: 10px;
+}
+
+.reviewclaims-header p {
+  color: #b8c3d0;
+  font-size: 18px;
+}
+
+.result-count {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 18px;
+  color: #ddd;
+}
+
+.claims-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.review-card {
+  background: #1c2434;
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.review-image img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.review-content {
+  flex: 1;
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.review-top h2 {
+  color: #fff;
+  font-size: 22px;
+}
+
+.status-badge {
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: #f5a623;
+  color: #1c1c1c;
+}
+
+.status-approved {
+  background: #2ecc71;
+  color: #0f1724;
+}
+
+.status-rejected {
+  background: #ff5252;
+  color: white;
+}
+
+.claimant-info {
+  color: #b8c3d0;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.review-message {
+  background: #2d3748;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.review-message strong {
+  color: #45c4ff;
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.review-message p {
+  color: #d6dce6;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.review-date {
+  color: #8a97a8;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.approve-btn,
+.reject-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.approve-btn {
+  background: #2ecc71;
+  color: #0f1724;
+}
+
+.approve-btn:hover {
+  background: #27ae60;
+}
+
+.reject-btn {
+  background: #ff5252;
+  color: white;
+}
+
+.reject-btn:hover {
+  background: #e04848;
+}
+
+.approve-btn:disabled,
+.reject-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+  font-size: 24px;
+  color: white;
+  background: #0f1724;
+}
+
+.empty {
+  text-align: center;
+  width: 100%;
+  color: white;
+  margin-top: 50px;
+}
+
+@media (max-width: 600px) {
+  .review-card {
+    flex-direction: column;
+  }
+
+  .review-image img {
+    width: 100%;
+    height: 180px;
+  }
+
+  .review-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
