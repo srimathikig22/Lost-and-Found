@@ -237,3 +237,14 @@
     font-size: 14px;
   }
 }
+.badge-found {
+  background-color: #ef4444; /* red */
+}
+
+.badge-pending {
+  background-color: #eab308; /* yellow */
+}
+
+.badge-claimed {
+  background-color: #22c55e; /* green */
+}

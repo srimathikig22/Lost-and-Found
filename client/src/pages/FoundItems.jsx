@@ -73,6 +73,18 @@ function FoundItems() {
     return <div className="loading">Loading Found Items...</div>;
   }
 
+  const getBadgeInfo = (status) => {
+    switch (status) {
+      case "claimed":
+        return { label: "Claimed", className: "badge badge-claimed" };
+      case "claim_pending":
+        return { label: "Pending", className: "badge badge-pending" };
+      case "found":
+      default:
+        return { label: "Found", className: "badge badge-found" };
+    }
+  };
+
   return (
     <div className="founditems-page">
       {/* Header */}
@@ -122,7 +134,9 @@ function FoundItems() {
                   }
                   alt={item.title}
                 />
-                <span className="badge">Found</span>
+                <span className={getBadgeInfo(item.status).className}>
+                  {getBadgeInfo(item.status).label}
+                </span>
               </div>
               <div className="card-content">
                 <h2>{item.title}</h2>

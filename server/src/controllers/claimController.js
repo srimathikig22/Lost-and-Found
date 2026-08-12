@@ -1,5 +1,6 @@
 const Claim = require("../models/Claim");
 const FoundItem = require("../models/FoundItem");
+const LostItem = require("../models/LostItem");
 
 // Create Claim
 const createClaim = async (req, res) => {
@@ -11,6 +12,11 @@ const createClaim = async (req, res) => {
       foundItem,
       message,
       claimant: req.user.id,
+    });
+
+    // Mark the found item as having a pending claim
+    await FoundItem.findByIdAndUpdate(foundItem, {
+      status: "claim_pending",
     });
 
     res.status(201).json({
@@ -96,6 +102,20 @@ const updateClaimStatus = async (req, res) => {
     claim.status = status;
 
     await claim.save();
+
+    // Sync the FoundItem and LostItem status based on the claim decision
+    if (status === "approved") {
+      await FoundItem.findByIdAndUpdate(claim.foundItem._id, {
+        status: "claimed",
+      });
+      await LostItem.findByIdAndUpdate(claim.lostItem, {
+        status: "found",
+      });
+    } else if (status === "rejected") {
+      await FoundItem.findByIdAndUpdate(claim.foundItem._id, {
+        status: "found",
+      });
+    }
 
     res.status(200).json({
       success: true,

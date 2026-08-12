@@ -162,6 +162,18 @@
   margin-top: 50px;
 }
 
+.badge-lost {
+  background-color: #ef4444; /* red */
+}
+
+.badge-found {
+  background-color: #22c55e; /* green */
+}
+
+.badge-claimed {
+  background-color: #3b82f6; /* blue */
+}
+
 @media (max-width: 600px) {
   .claim-card {
     flex-direction: column;

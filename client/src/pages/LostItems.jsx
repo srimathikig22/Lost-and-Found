@@ -69,6 +69,19 @@ function LostItems() {
     setFilteredItems(data);
   };
 
+  // Badge helper based on LostItem status: "lost" | "found" | "claimed"
+  const getBadgeInfo = (status) => {
+    switch (status) {
+      case "found":
+        return { label: "Found", className: "badge badge-found" };
+      case "claimed":
+        return { label: "Claimed", className: "badge badge-claimed" };
+      case "lost":
+      default:
+        return { label: "Lost", className: "badge badge-lost" };
+    }
+  };
+
   if (loading) {
     return <div className="loading">Loading Lost Items...</div>;
   }
@@ -118,62 +131,65 @@ function LostItems() {
         {filteredItems.length === 0 ? (
           <h2 className="empty">No Lost Items Found</h2>
         ) : (
-          filteredItems.map((item) => (
-            <div className="lost-card" key={item._id}>
-              {" "}
-              <div className="card-image">
-                <img
-                  src={
-                    item.image
-                      ? `http://localhost:5000/uploads/${item.image}`
-                      : "https://via.placeholder.com/500x300?text=No+Image"
-                  }
-                  alt={item.title}
-                />
+          filteredItems.map((item) => {
+            const badge = getBadgeInfo(item.status);
+            return (
+              <div className="lost-card" key={item._id}>
+                {" "}
+                <div className="card-image">
+                  <img
+                    src={
+                      item.image
+                        ? `http://localhost:5000/uploads/${item.image}`
+                        : "https://via.placeholder.com/500x300?text=No+Image"
+                    }
+                    alt={item.title}
+                  />
 
-                <span className="badge">Lost</span>
-              </div>
-              <div className="card-content">
-                <h2>{item.title}</h2>
-
-                <p className="description">
-                  {item.description.length > 90
-                    ? item.description.substring(0, 90) + "..."
-                    : item.description}
-                </p>
-
-                <div className="info">
-                  <p>
-                    📂
-                    <strong> Category:</strong>
-                    {item.category}
-                  </p>
-
-                  <p>
-                    📍
-                    <strong> Location:</strong>
-                    {item.location}
-                  </p>
-
-                  <p>
-                    📅
-                    <strong> Date:</strong>
-                    {new Date(item.createdAt).toLocaleDateString()}
-                  </p>
-
-                  <p>
-                    👤
-                    <strong> Reported By:</strong>
-                    {item.user?.name || "Anonymous"}
-                  </p>
+                  <span className={badge.className}>{badge.label}</span>
                 </div>
+                <div className="card-content">
+                  <h2>{item.title}</h2>
 
-                <Link to={`/lost-items/${item._id}`} className="details-btn">
-                  View Details
-                </Link>
+                  <p className="description">
+                    {item.description.length > 90
+                      ? item.description.substring(0, 90) + "..."
+                      : item.description}
+                  </p>
+
+                  <div className="info">
+                    <p>
+                      📂
+                      <strong> Category:</strong>
+                      {item.category}
+                    </p>
+
+                    <p>
+                      📍
+                      <strong> Location:</strong>
+                      {item.location}
+                    </p>
+
+                    <p>
+                      📅
+                      <strong> Date:</strong>
+                      {new Date(item.createdAt).toLocaleDateString()}
+                    </p>
+
+                    <p>
+                      👤
+                      <strong> Reported By:</strong>
+                      {item.user?.name || "Anonymous"}
+                    </p>
+                  </div>
+
+                  <Link to={`/lost-items/${item._id}`} className="details-btn">
+                    View Details
+                  </Link>
+                </div>
               </div>
-            </div>
-          ))
+            );
+          })
         )}
       </div>
     </div>

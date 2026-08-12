@@ -40,6 +40,12 @@ const foundItemSchema = new mongoose.Schema(
       ref: "User",
     },
 
+    status: {
+      type: String,
+      enum: ["found", "claim_pending", "claimed"],
+      default: "found",
+    },
+
     isDeleted: {
       type: Boolean,
       default: false,
