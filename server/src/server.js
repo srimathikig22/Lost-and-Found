@@ -14,6 +14,16 @@ const adminRoutes = require("./routes/adminRoutes");
 const app = express();
 
 app.use(cors());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:3000",
+      "http://localhost:5173",
+      "https://lost-and-found-git-main-srimathi2.vercel.app",
+    ],
+    credentials: true,
+  }),
+);
 
 // Middleware
 app.use(express.json());
