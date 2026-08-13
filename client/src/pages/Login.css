@@ -1,135 +1,276 @@
-* {
-  margin: 0;
-  padding: 0;
+@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+.board-home {
+  --bh-ink: #17140f;
+  --bh-panel: #221d16;
+  --bh-paper: #fbf6ec;
+  --bh-mustard: #d9a441;
+  --bh-tape: #e3c88f;
+  --bh-red: #c65b4f;
+  --bh-green: #5b8c63;
+  --bh-text-dim: rgba(251, 246, 236, 0.65);
+
+  background: var(--bh-ink);
+  color: var(--bh-paper);
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+.board-home * {
   box-sizing: border-box;
 }
 
-.login-container {
-  min-height: 100vh;
+.bh-eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bh-mustard);
+}
 
+.bh-center {
+  display: block;
+  text-align: center;
+}
+
+/* ---------- HERO ---------- */
+
+.bh-hero {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 90px 24px 40px;
+  text-align: center;
+}
+
+.bh-hero h1 {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.15;
+  margin: 18px 0 18px;
+}
+
+.bh-lede {
+  color: var(--bh-text-dim);
+  font-size: 16.5px;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto 30px;
+}
+
+.bh-hero-actions {
   display: flex;
   justify-content: center;
-  align-items: center;
-
-  background: linear-gradient(90deg, #07142e, #08111f, #000814);
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
-.login-card {
-  width: 550px;
+.bh-btn-primary,
+.bh-btn-ghost {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 14.5px;
+  padding: 14px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
 
-  background: rgba(10, 20, 40, 0.95);
+.bh-btn-primary {
+  background: var(--bh-mustard);
+  color: var(--bh-ink);
+  border: 1px solid var(--bh-mustard);
+}
 
-  border: 1px solid #23324d;
+.bh-btn-primary:hover {
+  transform: translateY(-2px);
+}
 
+.bh-btn-ghost {
+  background: transparent;
+  color: var(--bh-paper);
+  border: 1px solid rgba(251, 246, 236, 0.25);
+}
+
+.bh-btn-ghost:hover {
+  border-color: var(--bh-mustard);
+  color: var(--bh-mustard);
+}
+
+/* ---------- PINNED NOTES ---------- */
+
+.bh-board {
+  margin-top: 70px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.bh-note {
+  position: relative;
+  background: var(--bh-paper);
+  color: var(--bh-ink);
+  width: 190px;
+  padding: 26px 18px 20px;
+  border-radius: 3px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.bh-note:hover {
+  transform: translateY(-6px) rotate(0deg) !important;
+}
+
+.bh-note-1 {
+  transform: rotate(-4deg);
+}
+
+.bh-note-2 {
+  transform: rotate(3deg);
+  margin-top: 22px;
+}
+
+.bh-note-3 {
+  transform: rotate(-2deg);
+}
+
+.bh-pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e8503f, #a5271b);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.4);
+}
+
+.bh-tape {
+  position: absolute;
+  top: -6px;
+  right: 10px;
+  width: 34px;
+  height: 14px;
+  background: var(--bh-tape);
+  opacity: 0.85;
+  transform: rotate(8deg);
+}
+
+.bh-note-tag {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
   border-radius: 20px;
-
-  padding: 40px;
-
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
-}
-
-.login-card h1 {
-  text-align: center;
-  color: #45b6ff;
   margin-bottom: 10px;
-  font-size: 48px;
+  color: #fff;
 }
 
-.subtitle {
-  text-align: center;
-  color: #c7c7c7;
-  margin-bottom: 35px;
+.bh-note-tag.lost {
+  background: var(--bh-red);
 }
 
-.input-group {
-  margin-bottom: 25px;
+.bh-note-tag.found {
+  background: var(--bh-green);
 }
 
-.input-group label {
+.bh-note h4 {
+  font-family: "Kalam", cursive;
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.bh-note p {
+  font-size: 12.5px;
+  color: #55503f;
+}
+
+/* ---------- HOW IT WORKS ---------- */
+
+.bh-how {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 90px 24px 30px;
+}
+
+.bh-steps {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+
+.bh-step {
+  border-top: 1px solid rgba(251, 246, 236, 0.14);
+  padding-top: 16px;
+}
+
+.bh-step-n {
   display: block;
-  color: white;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--bh-mustard);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.bh-step h3 {
+  font-size: 18px;
   margin-bottom: 8px;
 }
 
-.input-group input {
-  width: 100%;
-  padding: 15px;
-
-  border-radius: 10px;
-  border: 1px solid #32445f;
-
-  background: #101b30;
-  color: white;
-  font-size: 16px;
+.bh-step p {
+  font-size: 13.5px;
+  color: var(--bh-text-dim);
+  line-height: 1.6;
 }
 
-.input-group input:focus {
-  outline: none;
-  border-color: #35c3ff;
-}
+/* ---------- CTA ---------- */
 
-.signin-btn {
-  width: 100%;
-  padding: 15px;
-
-  border: none;
-  border-radius: 10px;
-
-  background: linear-gradient(90deg, #00b4d8, #2563eb);
-
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
-
-  cursor: pointer;
-}
-
-.signin-btn:hover {
-  opacity: 0.9;
-}
-
-.divider {
+.bh-cta {
   text-align: center;
-  color: #999;
-  margin: 30px 0;
+  background: var(--bh-panel);
+  padding: 80px 24px;
+  margin-top: 60px;
 }
 
-.demo-buttons {
-  display: flex;
-  gap: 15px;
+.bh-cta h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
 }
 
-.admin-btn,
-.user-btn {
-  flex: 1;
-  padding: 14px;
-
-  border: none;
-  border-radius: 10px;
-
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-
-  cursor: pointer;
+.bh-cta p {
+  color: var(--bh-text-dim);
+  margin-bottom: 28px;
 }
 
-.admin-btn {
-  background: linear-gradient(90deg, #8b5cf6, #6d28d9);
+.bh-center-actions {
+  justify-content: center;
 }
 
-.user-btn {
-  background: #0f9d73;
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+  .bh-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.signup-text {
-  text-align: center;
-  color: #ccc;
-  margin-top: 30px;
-}
-
-.signup-text a {
-  color: #4db5ff;
-  text-decoration: none;
-  font-weight: bold;
+@media (max-width: 600px) {
+  .bh-hero h1 {
+    font-size: 34px;
+  }
+  .bh-board {
+    gap: 20px;
+  }
+  .bh-note {
+    width: 42%;
+  }
+  .bh-steps {
+    grid-template-columns: 1fr;
+  }
 }
