@@ -1,276 +1,555 @@
-@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 
-.board-home {
-  --bh-ink: #17140f;
-  --bh-panel: #221d16;
-  --bh-paper: #fbf6ec;
-  --bh-mustard: #d9a441;
-  --bh-tape: #e3c88f;
-  --bh-red: #c65b4f;
-  --bh-green: #5b8c63;
-  --bh-text-dim: rgba(251, 246, 236, 0.65);
+/* =========================================================
+   LOGIN PAGE
+   FindIt - Smart Lost & Found Platform
+   ========================================================= */
 
-  background: var(--bh-ink);
-  color: var(--bh-paper);
+.login-container {
+  --login-ink: #17140f;
+  --login-panel: #221d16;
+  --login-paper: #fbf6ec;
+  --login-mustard: #d9a441;
+  --login-tape: #e3c88f;
+  --login-red: #c65b4f;
+  --login-green: #5b8c63;
+  --login-text-dim: rgba(251, 246, 236, 0.65);
+  --login-border: rgba(251, 246, 236, 0.16);
+
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 40px 20px;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(217, 164, 65, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(198, 91, 79, 0.07),
+      transparent 30%
+    ),
+    var(--login-ink);
+
+  color: var(--login-paper);
   font-family: "Inter", sans-serif;
-  overflow-x: hidden;
-}
 
-.board-home * {
   box-sizing: border-box;
 }
 
-.bh-eyebrow {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--bh-mustard);
+/* Make sure all elements use border-box */
+
+.login-container * {
+  box-sizing: border-box;
 }
 
-.bh-center {
-  display: block;
-  text-align: center;
-}
+/* =========================================================
+   BACKGROUND DECORATION
+   ========================================================= */
 
-/* ---------- HERO ---------- */
-
-.bh-hero {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 90px 24px 40px;
-  text-align: center;
-}
-
-.bh-hero h1 {
-  font-family: "Inter", sans-serif;
-  font-weight: 700;
-  font-size: 48px;
-  line-height: 1.15;
-  margin: 18px 0 18px;
-}
-
-.bh-lede {
-  color: var(--bh-text-dim);
-  font-size: 16.5px;
-  line-height: 1.6;
-  max-width: 480px;
-  margin: 0 auto 30px;
-}
-
-.bh-hero-actions {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.bh-btn-primary,
-.bh-btn-ghost {
-  font-family: "Inter", sans-serif;
-  font-weight: 600;
-  font-size: 14.5px;
-  padding: 14px 24px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.25s ease;
-}
-
-.bh-btn-primary {
-  background: var(--bh-mustard);
-  color: var(--bh-ink);
-  border: 1px solid var(--bh-mustard);
-}
-
-.bh-btn-primary:hover {
-  transform: translateY(-2px);
-}
-
-.bh-btn-ghost {
-  background: transparent;
-  color: var(--bh-paper);
-  border: 1px solid rgba(251, 246, 236, 0.25);
-}
-
-.bh-btn-ghost:hover {
-  border-color: var(--bh-mustard);
-  color: var(--bh-mustard);
-}
-
-/* ---------- PINNED NOTES ---------- */
-
-.bh-board {
-  margin-top: 70px;
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  flex-wrap: wrap;
-}
-
-.bh-note {
-  position: relative;
-  background: var(--bh-paper);
-  color: var(--bh-ink);
-  width: 190px;
-  padding: 26px 18px 20px;
-  border-radius: 3px;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
-  text-align: left;
-  transition: transform 0.3s ease;
-}
-
-.bh-note:hover {
-  transform: translateY(-6px) rotate(0deg) !important;
-}
-
-.bh-note-1 {
-  transform: rotate(-4deg);
-}
-
-.bh-note-2 {
-  transform: rotate(3deg);
-  margin-top: 22px;
-}
-
-.bh-note-3 {
-  transform: rotate(-2deg);
-}
-
-.bh-pin {
+.login-container::before {
+  content: "";
   position: absolute;
-  top: -8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 14px;
-  height: 14px;
+
+  width: 280px;
+  height: 280px;
+
+  top: -140px;
+  left: -100px;
+
+  background: var(--login-mustard);
+  opacity: 0.05;
+
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #e8503f, #a5271b);
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.4);
+
+  pointer-events: none;
 }
 
-.bh-tape {
+.login-container::after {
+  content: "";
   position: absolute;
-  top: -6px;
-  right: 10px;
-  width: 34px;
-  height: 14px;
-  background: var(--bh-tape);
-  opacity: 0.85;
-  transform: rotate(8deg);
+
+  width: 350px;
+  height: 350px;
+
+  right: -180px;
+  bottom: -170px;
+
+  background: var(--login-red);
+  opacity: 0.05;
+
+  border-radius: 50%;
+
+  pointer-events: none;
 }
 
-.bh-note-tag {
-  display: inline-block;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 10px;
+/* =========================================================
+   LOGIN CARD
+   ========================================================= */
+
+.login-card {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 430px;
+
+  padding: 42px 38px 35px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.025),
+      rgba(255, 255, 255, 0)
+    ),
+    var(--login-panel);
+
+  border: 1px solid var(--login-border);
+  border-radius: 14px;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.45),
+    0 8px 20px rgba(0, 0, 0, 0.2);
+
+  animation: loginCardAppear 0.6s ease-out;
+}
+
+/* Small yellow top line */
+
+.login-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 70px;
+  height: 4px;
+
+  background: var(--login-mustard);
+
+  border-radius: 0 0 6px 6px;
+}
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.login-card h1 {
+  margin: 0;
+
+  text-align: center;
+
+  font-family: "Inter", sans-serif;
+  font-size: 32px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 3px 9px;
-  border-radius: 20px;
-  margin-bottom: 10px;
-  color: #fff;
+
+  line-height: 1.2;
+
+  color: var(--login-paper);
+
+  letter-spacing: -0.02em;
 }
 
-.bh-note-tag.lost {
-  background: var(--bh-red);
+.subtitle {
+  margin: 10px 0 32px;
+
+  text-align: center;
+
+  color: var(--login-text-dim);
+
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-.bh-note-tag.found {
-  background: var(--bh-green);
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.login-card form {
+  width: 100%;
 }
 
-.bh-note h4 {
-  font-family: "Kalam", cursive;
-  font-size: 21px;
-  margin-bottom: 4px;
+/* =========================================================
+   INPUT GROUP
+   ========================================================= */
+
+.input-group {
+  margin-bottom: 20px;
 }
 
-.bh-note p {
-  font-size: 12.5px;
-  color: #55503f;
-}
-
-/* ---------- HOW IT WORKS ---------- */
-
-.bh-how {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 90px 24px 30px;
-}
-
-.bh-steps {
-  margin-top: 40px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 26px;
-}
-
-.bh-step {
-  border-top: 1px solid rgba(251, 246, 236, 0.14);
-  padding-top: 16px;
-}
-
-.bh-step-n {
+.input-group label {
   display: block;
-  font-family: "IBM Plex Mono", monospace;
-  color: var(--bh-mustard);
-  font-size: 13px;
-  margin-bottom: 12px;
-}
 
-.bh-step h3 {
-  font-size: 18px;
   margin-bottom: 8px;
+
+  color: var(--login-paper);
+
+  font-family: "IBM Plex Mono", monospace;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.bh-step p {
-  font-size: 13.5px;
-  color: var(--bh-text-dim);
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.input-group input {
+  width: 100%;
+
+  height: 48px;
+
+  padding: 0 15px;
+
+  border: 1px solid rgba(251, 246, 236, 0.18);
+  border-radius: 8px;
+
+  outline: none;
+
+  background: var(--login-ink);
+
+  color: var(--login-paper);
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.input-group input::placeholder {
+  color: rgba(251, 246, 236, 0.35);
+}
+
+.input-group input:hover {
+  border-color: rgba(251, 246, 236, 0.3);
+}
+
+.input-group input:focus {
+  border-color: var(--login-mustard);
+
+  background: #1b1711;
+
+  box-shadow:
+    0 0 0 3px rgba(217, 164, 65, 0.1);
+}
+
+/* =========================================================
+   SIGN IN BUTTON
+   ========================================================= */
+
+.signin-btn {
+  width: 100%;
+
+  height: 48px;
+
+  margin-top: 4px;
+
+  border: 1px solid var(--login-mustard);
+  border-radius: 8px;
+
+  background: var(--login-mustard);
+
+  color: var(--login-ink);
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.signin-btn:hover {
+  transform: translateY(-2px);
+
+  background: #e2ae4e;
+
+  box-shadow:
+    0 8px 20px rgba(217, 164, 65, 0.18);
+}
+
+.signin-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 28px 0 18px;
+
+  color: rgba(251, 246, 236, 0.42);
+
+  font-family: "IBM Plex Mono", monospace;
+
+  font-size: 10px;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+
+  flex: 1;
+
+  height: 1px;
+
+  background: rgba(251, 246, 236, 0.12);
+}
+
+.divider span {
+  white-space: nowrap;
+}
+
+/* =========================================================
+   DEMO BUTTONS
+   ========================================================= */
+
+.demo-buttons {
+  display: flex;
+
+  gap: 10px;
+
+  width: 100%;
+}
+
+.admin-btn,
+.user-btn {
+  flex: 1;
+
+  min-height: 45px;
+
+  padding: 11px 12px;
+
+  border-radius: 8px;
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.admin-btn {
+  border: 1px solid rgba(198, 91, 79, 0.5);
+
+  background: rgba(198, 91, 79, 0.12);
+
+  color: #e98478;
+}
+
+.admin-btn:hover {
+  transform: translateY(-2px);
+
+  background: rgba(198, 91, 79, 0.2);
+
+  box-shadow:
+    0 7px 18px rgba(198, 91, 79, 0.12);
+}
+
+.user-btn {
+  border: 1px solid rgba(91, 140, 99, 0.5);
+
+  background: rgba(91, 140, 99, 0.12);
+
+  color: #83b88b;
+}
+
+.user-btn:hover {
+  transform: translateY(-2px);
+
+  background: rgba(91, 140, 99, 0.2);
+
+  box-shadow:
+    0 7px 18px rgba(91, 140, 99, 0.12);
+}
+
+.admin-btn:active,
+.user-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   SIGN UP TEXT
+   ========================================================= */
+
+.signup-text {
+  margin: 27px 0 0;
+
+  text-align: center;
+
+  color: var(--login-text-dim);
+
+  font-size: 13px;
+
   line-height: 1.6;
 }
 
-/* ---------- CTA ---------- */
+.signup-text span {
+  color: #45b6ff !important;
 
-.bh-cta {
-  text-align: center;
-  background: var(--bh-panel);
-  padding: 80px 24px;
-  margin-top: 60px;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
-.bh-cta h2 {
-  font-size: 28px;
-  margin-bottom: 10px;
+.signup-text span:hover {
+  color: #6bc6ff !important;
+
+  text-decoration: underline;
 }
 
-.bh-cta p {
-  color: var(--bh-text-dim);
-  margin-bottom: 28px;
-}
+/* =========================================================
+   ANIMATION
+   ========================================================= */
 
-.bh-center-actions {
-  justify-content: center;
-}
+@keyframes loginCardAppear {
+  from {
+    opacity: 0;
 
-/* ---------- RESPONSIVE ---------- */
+    transform:
+      translateY(20px)
+      scale(0.98);
+  }
 
-@media (max-width: 900px) {
-  .bh-steps {
-    grid-template-columns: repeat(2, 1fr);
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
   }
 }
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
 
 @media (max-width: 600px) {
-  .bh-hero h1 {
-    font-size: 34px;
+  .login-container {
+    padding: 25px 16px;
   }
-  .bh-board {
-    gap: 20px;
+
+  .login-card {
+    max-width: 420px;
+
+    padding: 35px 25px 30px;
   }
-  .bh-note {
-    width: 42%;
+
+  .login-card h1 {
+    font-size: 28px;
   }
-  .bh-steps {
-    grid-template-columns: 1fr;
+
+  .subtitle {
+    margin-bottom: 27px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+  .login-container {
+    padding: 20px 12px;
+  }
+
+  .login-card {
+    padding: 32px 20px 27px;
+
+    border-radius: 12px;
+  }
+
+  .login-card h1 {
+    font-size: 25px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+
+    margin-bottom: 24px;
+  }
+
+  .input-group {
+    margin-bottom: 17px;
+  }
+
+  .input-group input {
+    height: 46px;
+
+    font-size: 13px;
+  }
+
+  .signin-btn {
+    height: 46px;
+  }
+
+  .demo-buttons {
+    flex-direction: column;
+  }
+
+  .admin-btn,
+  .user-btn {
+    width: 100%;
+  }
+
+  .signup-text {
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 320px) {
+  .login-card {
+    padding: 28px 16px 24px;
+  }
+
+  .login-card h1 {
+    font-size: 23px;
+  }
+
+  .divider {
+    font-size: 9px;
   }
 }
