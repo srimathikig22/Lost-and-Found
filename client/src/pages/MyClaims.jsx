@@ -60,7 +60,7 @@ function MyClaims() {
                 <img
                   src={
                     claim.foundItem?.image
-                      ? `http://localhost:5000/uploads/${claim.foundItem.image}`
+                      ? `https://lost-and-found-6irr.onrender.com/uploads/${claim.foundItem.image}`
                       : "https://via.placeholder.com/150?text=No+Image"
                   }
                   alt={claim.foundItem?.title || "Item"}

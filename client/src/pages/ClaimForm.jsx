@@ -97,7 +97,7 @@ function ClaimForm() {
           <img
             src={
               foundItem.image
-                ? `http://localhost:5000/uploads/${foundItem.image}`
+                ? `http://https://lost-and-found-6irr.onrender.com/uploads/${foundItem.image}`
                 : "https://via.placeholder.com/150?text=No+Image"
             }
             alt={foundItem.title}

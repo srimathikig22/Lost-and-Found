@@ -47,7 +47,7 @@ function LostItemDetails() {
             <img
               src={
                 item.image
-                  ? `http://localhost:5000/uploads/${item.image}`
+                  ? `https://lost-and-found-6irr.onrender.com/uploads/${item.image}`
                   : "https://via.placeholder.com/500x400?text=No+Image"
               }
               alt={item.title}
