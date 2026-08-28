@@ -16,18 +16,27 @@ const adminRoutes = require("./routes/adminRoutes");
 const app = express();
 
 // CORS
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://lost-and-found-gamma-three.vercel.app",
+];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:3000",
-      "http://localhost:5173",
-      "https://lost-and-found-git-main-srimathi2.vercel.app",
-      "https://lost-and-found-fpomo183g-srimathi2.vercel.app",
-    ],
+    origin: function (origin, callback) {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        origin.endsWith(".vercel.app")
+      ) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
   }),
 );
-
 // Middleware
 app.use(express.json());
 

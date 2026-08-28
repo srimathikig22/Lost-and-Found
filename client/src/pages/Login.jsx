@@ -34,8 +34,8 @@ function Login() {
   const adminLogin = async () => {
     try {
       const res = await API.post("/auth/login", {
-        email: "admin@gmail.com",
-        password: "admin123",
+        email,
+        password,
       });
 
       localStorage.setItem("token", res.data.token);
